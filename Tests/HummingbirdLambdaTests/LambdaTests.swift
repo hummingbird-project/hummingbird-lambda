@@ -217,9 +217,9 @@ final class LambdaTests: XCTestCase {
             var sameSite: Cookie.SameSite? { self.properties[.sameSite].map { Cookie.SameSite(rawValue: $0) } ?? nil }
 
             init?(from header: String) {
-                var iterator = header.splitSequence(separator: ";").makeIterator()
+                var iterator = header.split(separator: ";").makeIterator()
                 guard let keyValue = iterator.next() else { return nil }
-                var keyValueIterator = keyValue.splitMaxSplitsSequence(separator: "=", maxSplits: 1).makeIterator()
+                var keyValueIterator = keyValue.split(separator: "=", maxSplits: 1).makeIterator()
                 guard let key = keyValueIterator.next() else { return nil }
                 guard let value = keyValueIterator.next() else { return nil }
                 self.name = String(key)
@@ -228,7 +228,7 @@ final class LambdaTests: XCTestCase {
                 var properties = Cookie.Properties()
                 // extract elements
                 while let element = iterator.next() {
-                    var keyValueIterator = element.splitMaxSplitsSequence(separator: "=", maxSplits: 1).makeIterator()
+                    var keyValueIterator = element.split(separator: "=", maxSplits: 1).makeIterator()
                     guard var key = keyValueIterator.next() else { return nil }
                     key = key.drop(while: \.isWhitespace)
                     if let value = keyValueIterator.next() {
